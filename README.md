@@ -2,7 +2,7 @@
 
 **Live Demo:** https://v4ishuuu.github.io/AO-NOC-Live-Command-Dashboard/
 
-![AO/NOC Dashboard](assets/dashboard-preview.png)
+![AO/NOC Dashboard](dashboard-preview.png)
 
 > **Data Disclaimer:** All metrics in this repository are synthetic/simulated operational data modeled on major Indian metro hubs (`DEL`, `BOM`, `BLR`, `HYD`, `MAA`, `CCU`) for portfolio demonstration—not live airline or ATC feeds.
 
