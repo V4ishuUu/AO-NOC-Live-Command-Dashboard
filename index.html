@@ -1,1 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AO / NOC Live Command Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>AO / NOC Live Command Dashboard</h1>
+      <p class="subtitle">Airport Operations &amp; Network Health Prototype</p>
+    </div>
+    <div class="controls">
+      <label>
+        Hub
+        <select id="hubFilter">
+          <option value="ALL">All Hubs</option>
+          <option value="ORD">ORD</option>
+          <option value="EWR">EWR</option>
+          <option value="IAH">IAH</option>
+          <option value="DEN">DEN</option>
+          <option value="SFO">SFO</option>
+          <option value="IAD">IAD</option>
+        </select>
+      </label>
+      <label>
+        Window
+        <select id="daysFilter">
+          <option value="30" selected>Last 30 Days</option>
+          <option value="14">Last 14 Days</option>
+          <option value="7">Last 7 Days</option>
+        </select>
+      </label>
+      <button id="exportCsvBtn" type="button">Export CSV</button>
+    </div>
+  </header>
 
+  <main class="container">
+    <section id="kpiGrid" class="kpi-grid"></section>
+
+    <section class="charts-grid">
+      <article class="card">
+        <h2>D0 On-Time Performance by Hub (Target: 80%)</h2>
+        <div id="hubChart"></div>
+      </article>
+      <article class="card">
+        <h2>Delay Root-Cause Breakdown (Minutes)</h2>
+        <div id="causeChart"></div>
+      </article>
+      <article class="card wide">
+        <h2>Daily D0 Trend vs. SLA</h2>
+        <div id="trendChart"></div>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>At-Risk Route Watchlist</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Hub</th>
+              <th>Route</th>
+              <th>D0 %</th>
+              <th>Turnaround (m)</th>
+              <th>Delay (m)</th>
+              <th>Primary Cause</th>
+            </tr>
+          </thead>
+          <tbody id="riskTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
